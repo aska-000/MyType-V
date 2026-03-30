@@ -14,5 +14,10 @@ namespace WinFormsApp4
             this.value = value;
             this.type = type;
         }
+
+        public string Verbose()
+        {
+            return String.Format("{0} {1}", this.value, this.type);
+        }
     }
 }
