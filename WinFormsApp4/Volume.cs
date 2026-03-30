@@ -38,6 +38,7 @@ namespace WinFormsApp4
             return String.Format("{0} {1}", this.value, typeVerbose);
         }
 
+        //сложение
         public static Volume operator +(Volume instance, double number)
         {
             var newValue = instance.value + number;
@@ -51,6 +52,39 @@ namespace WinFormsApp4
         public static Volume operator +(double number, Volume instance)
         { 
             return instance + number;
+        }
+
+        // умножение
+        public static Volume operator *(Volume instance, double number)
+        {
+            return new Volume(instance.value * number, instance.type);
+        }
+
+        public static Volume operator *(double number, Volume instance)
+        {
+            return instance * number;
+        }
+
+        // вычитание
+        public static Volume operator -(Volume instance, double number)
+        {
+            return new Volume(instance.value - number, instance.type);
+        }
+
+        public static Volume operator -(double number, Volume instance)
+        {
+            return instance - number;
+        }
+
+        // деление
+        public static Volume operator /(Volume instance, double number)
+        {
+            return new Volume(instance.value / number, instance.type);
+        }
+
+        public static Volume operator /(double number, Volume instance)
+        {
+            return instance / number;
         }
     }
 }

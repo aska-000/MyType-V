@@ -33,5 +33,29 @@ namespace TestProject1
             volume = volume + 4.25;
             Assert.AreEqual("5,25 л.", volume.Verbose());
         }
+
+        [Test]
+        public void SubNumberTest()
+        {
+            var volume = new Volume(3, MeasureType.l);
+            volume = volume - 1.75;
+            Assert.AreEqual("1,25 л.", volume.Verbose());
+        }
+
+        [Test]
+        public void MulByNumberTest()
+        {
+            var volume = new Volume(3, MeasureType.l);
+            volume = volume * 3;
+            Assert.AreEqual("9 л.", volume.Verbose());
+        }
+
+        [Test]
+        public void DivByNumberTest()
+        {
+            var volume = new Volume(3, MeasureType.l);
+            volume = volume / 3;
+            Assert.AreEqual("1 л.", volume.Verbose());
+        }
     }
 }
