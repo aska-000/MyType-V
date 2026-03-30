@@ -57,5 +57,35 @@ namespace TestProject1
             volume = volume / 3;
             Assert.AreEqual("1 л.", volume.Verbose());
         }
+
+        [Test]
+        public void CbmToAnyTest()
+        {
+            Volume volume;
+
+            volume = new Volume(1, MeasureType.cbm);
+            Assert.AreEqual("1000 л.", volume.To(MeasureType.l).Verbose());
+
+            volume = new Volume(1, MeasureType.cbm);
+            Assert.AreEqual("1000000 мл.", volume.To(MeasureType.ml).Verbose());
+
+            volume = new Volume(1, MeasureType.cbm);
+            Assert.AreEqual("6,289822438312567 барр.", volume.To(MeasureType.bbl).Verbose());
+        }
+
+        [Test]
+        public void AnyToCbmTest()
+        {
+            Volume volume;
+
+            volume = new Volume(1000, MeasureType.l);
+            Assert.AreEqual("1 куб.м.", volume.To(MeasureType.cbm).Verbose());
+
+            volume = new Volume(1000000, MeasureType.ml);
+            Assert.AreEqual("1 куб.м.", volume.To(MeasureType.cbm).Verbose());
+
+            volume = new Volume(1, MeasureType.bbl);
+            Assert.AreEqual("0,158987 куб.м.", volume.To(MeasureType.cbm).Verbose());
+        }
     }
 }

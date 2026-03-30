@@ -86,5 +86,57 @@ namespace WinFormsApp4
         {
             return instance / number;
         }
+
+        public Volume To(MeasureType newType)
+        {
+            var newValue = this.value;
+
+            
+            if (this.type == MeasureType.cbm)
+            {
+                switch (newType)
+                {
+                    case MeasureType.cbm:
+                        newValue = this.value;
+                        break;
+                    case MeasureType.ml:
+                        newValue = this.value * 1000000;
+                        break;
+                    case MeasureType.l:
+                        newValue = this.value * 1000;
+                        break;
+                    case MeasureType.bbl:
+                        newValue = this.value / 0.158987;
+                        break;
+                }
+            }
+            
+            else if (newType == MeasureType.cbm)
+            {
+                switch (this.type)
+                {
+                    case MeasureType.cbm:
+                        newValue = this.value;
+                        break;
+                    case MeasureType.ml:
+                        newValue = this.value / 1000000;
+                        break;
+                    case MeasureType.l:
+                        newValue = this.value / 1000;
+                        break;
+                    case MeasureType.bbl:
+                        newValue = this.value * 0.158987;
+                        break;
+                }
+            }
+            
+            else
+            {
+                newValue = this.To(MeasureType.cbm).To(newType).value;
+            }
+
+            return new Volume(newValue, newType);
+        }
+
     }
 }
