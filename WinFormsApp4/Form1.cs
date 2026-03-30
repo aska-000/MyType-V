@@ -36,7 +36,7 @@ namespace WinFormsApp4
             }
             catch (FormatException)
             {
-               
+
             }
         }
 
@@ -56,6 +56,11 @@ namespace WinFormsApp4
         }
 
         private void txtSecond_TextChanged(object sender, EventArgs e)
+        {
+            Calculate();
+        }
+
+        private void cmbOperation_SelectedIndexChanged(object sender, EventArgs e)
         {
             Calculate();
         }

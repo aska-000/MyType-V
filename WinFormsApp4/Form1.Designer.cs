@@ -69,6 +69,7 @@
             cmbOperation.Size = new Size(83, 29);
             cmbOperation.TabIndex = 3;
             cmbOperation.Text = "+";
+            cmbOperation.SelectedIndexChanged += cmbOperation_SelectedIndexChanged;
             // 
             // label1
             // 
