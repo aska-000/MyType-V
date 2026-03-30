@@ -137,6 +137,16 @@ namespace WinFormsApp4
 
             return new Volume(newValue, newType);
         }
+ 
+        public static Volume operator +(Volume instance1, Volume instance2)
+        {
+            return instance1 + instance2.To(instance1.type).value;
+        }
+
+        public static Volume operator -(Volume instance1, Volume instance2)
+        {
+            return instance1 - instance2.To(instance1.type).value;
+        }
 
     }
 }

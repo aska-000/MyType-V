@@ -87,5 +87,18 @@ namespace TestProject1
             volume = new Volume(1, MeasureType.bbl);
             Assert.AreEqual("0,158987 куб.м.", volume.To(MeasureType.cbm).Verbose());
         }
+
+        [Test]
+        public void AddSubDifferentTypesTest()
+        {
+            var l = new Volume(100, MeasureType.l);
+            var cbm = new Volume(1, MeasureType.cbm);
+
+            Assert.AreEqual("1100 л.", (l + cbm).Verbose());
+            Assert.AreEqual("1,1 куб.м.", (cbm + l).Verbose());
+
+            Assert.AreEqual("0,9 куб.м.", (cbm - l).Verbose());
+            Assert.AreEqual("-900 л.", (l - cbm).Verbose());
+        }
     }
 }
