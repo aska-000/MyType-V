@@ -25,5 +25,13 @@ namespace TestProject1
             volume = new Volume(10, MeasureType.bbl);
             Assert.AreEqual("10 барр.", volume.Verbose());
         }
+
+        [Test]
+        public void AddNumberTest()
+        {
+            var volume = new Volume(1, MeasureType.l);
+            volume = volume + 4.25;
+            Assert.AreEqual("5.25 л.", volume.Verbose());
+        }
     }
 }

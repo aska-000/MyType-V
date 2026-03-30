@@ -37,5 +37,20 @@ namespace WinFormsApp4
             }
             return String.Format("{0} {1}", this.value, typeVerbose);
         }
+
+        public static Volume operator +(Volume instance, double number)
+        {
+            var newValue = instance.value + number;
+           
+            var volume = new Volume(newValue, instance.type);
+            
+            return volume;
+        }
+
+        
+        public static Volume operator +(double number, Volume instance)
+        { 
+            return instance + number;
+        }
     }
 }
