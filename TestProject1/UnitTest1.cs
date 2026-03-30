@@ -31,7 +31,7 @@ namespace TestProject1
         {
             var volume = new Volume(1, MeasureType.l);
             volume = volume + 4.25;
-            Assert.AreEqual("5.25 л.", volume.Verbose());
+            Assert.AreEqual("5,25 л.", volume.Verbose());
         }
     }
 }
