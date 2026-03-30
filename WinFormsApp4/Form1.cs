@@ -11,5 +11,50 @@ namespace WinFormsApp4
         {
 
         }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtFirst_TextChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                var firstValue = double.Parse(txtFirst.Text);
+                var secondValue = double.Parse(txtSecond.Text);
+
+                var firstVolume = new Volume(firstValue, MeasureType.cbm);
+                var secondVolume = new Volume(secondValue, MeasureType.cbm);
+
+                var sumVolume = firstVolume + secondVolume;
+
+                txtResult.Text = sumVolume.Verbose();
+            }
+            catch (FormatException)
+            {
+
+            }
+        }
+
+        private void txtSecond_TextChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                var firstValue = double.Parse(txtFirst.Text);
+                var secondValue = double.Parse(txtSecond.Text);
+
+                var firstVolume = new Volume(firstValue, MeasureType.cbm);
+                var secondVolume = new Volume(secondValue, MeasureType.cbm);
+
+                var sumVolume = firstVolume + secondVolume;
+
+                txtResult.Text = sumVolume.Verbose();
+            }
+            catch (FormatException)
+            {
+
+            }
+        }
     }
 }
