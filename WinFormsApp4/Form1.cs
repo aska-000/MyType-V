@@ -5,7 +5,7 @@ namespace WinFormsApp4
         public Form1()
         {
             InitializeComponent();
-        
+
             var measureItems = new string[]
             {
                 "куб.м.",
@@ -17,7 +17,31 @@ namespace WinFormsApp4
             cmbFirstType.DataSource = new List<string>(measureItems);
             cmbSecondType.DataSource = new List<string>(measureItems);
             cmbResultType.DataSource = new List<string>(measureItems);
-    }
+        }
+
+        private MeasureType GetMeasureType(ComboBox comboBox)
+        {
+            MeasureType measureType;
+            switch (comboBox.Text)
+            {
+                case "куб.м.":
+                    measureType = MeasureType.cbm;
+                    break;
+                case "мл.":
+                    measureType = MeasureType.ml;
+                    break;
+                case "л.":
+                    measureType = MeasureType.l;
+                    break;
+                case "барр.":
+                    measureType = MeasureType.bbl;
+                    break;
+                default:
+                    measureType = MeasureType.cbm;
+                    break;
+            }
+            return measureType;
+        }
 
         private void Calculate()
         {
@@ -26,8 +50,12 @@ namespace WinFormsApp4
                 var firstValue = double.Parse(txtFirst.Text);
                 var secondValue = double.Parse(txtSecond.Text);
 
-                var firstVolume = new Volume(firstValue, MeasureType.cbm);
-                var secondVolume = new Volume(secondValue, MeasureType.cbm);
+                MeasureType firstType = GetMeasureType(cmbFirstType);
+                MeasureType secondType = GetMeasureType(cmbSecondType);
+                MeasureType resultType = GetMeasureType(cmbResultType);
+
+                var firstVolume = new Volume(firstValue, firstType);
+                var secondVolume = new Volume(secondValue, secondType);
 
                 Volume resultVolume;
 
@@ -44,7 +72,7 @@ namespace WinFormsApp4
                         break;
                 }
 
-                txtResult.Text = resultVolume.Verbose();
+                txtResult.Text = resultVolume.To(resultType).Verbose();
             }
             catch (FormatException)
             {
@@ -68,6 +96,21 @@ namespace WinFormsApp4
         }
 
         private void cmbOperation_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            Calculate();
+        }
+
+        private void cmbFirstType_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            Calculate();
+        }
+
+        private void cmbSecondType_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            Calculate();
+        }
+
+        private void cmbResultType_SelectedIndexChanged(object sender, EventArgs e)
         {
             Calculate();
         }
