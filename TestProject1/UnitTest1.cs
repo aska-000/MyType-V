@@ -1,8 +1,9 @@
-﻿using WinFormsApp4;
+﻿using System.ComponentModel.DataAnnotations;
+using WinFormsApp4;
 
 namespace TestProject1
 {
-    public class Tests
+    public class VolumeTests
     {
         [SetUp]
         public void Setup()
@@ -10,9 +11,10 @@ namespace TestProject1
         }
 
         [Test]
-        public void Test1()
+        public void VerboseTest()
         {
-            Assert.Pass();
+            var volume = new Volume(10, "l");
+            Assert.AreEqual("10 l", volume.Verbose());
         }
     }
 }
