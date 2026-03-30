@@ -63,10 +63,12 @@
             // cmbOperation
             // 
             cmbOperation.FormattingEnabled = true;
+            cmbOperation.Items.AddRange(new object[] { "+", "-" });
             cmbOperation.Location = new Point(12, 30);
             cmbOperation.Name = "cmbOperation";
             cmbOperation.Size = new Size(83, 29);
             cmbOperation.TabIndex = 3;
+            cmbOperation.Text = "+";
             // 
             // label1
             // 

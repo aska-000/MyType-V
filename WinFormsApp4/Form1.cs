@@ -17,13 +17,26 @@ namespace WinFormsApp4
                 var firstVolume = new Volume(firstValue, MeasureType.cbm);
                 var secondVolume = new Volume(secondValue, MeasureType.cbm);
 
-                var sumVolume = firstVolume + secondVolume;
+                Volume resultVolume;
 
-                txtResult.Text = sumVolume.Verbose();
+                switch (cmbOperation.Text)
+                {
+                    case "+":
+                        resultVolume = firstVolume + secondVolume;
+                        break;
+                    case "-":
+                        resultVolume = firstVolume - secondVolume;
+                        break;
+                    default:
+                        resultVolume = new Volume(0, MeasureType.cbm);
+                        break;
+                }
+
+                txtResult.Text = resultVolume.Verbose();
             }
             catch (FormatException)
             {
-
+               
             }
         }
 
