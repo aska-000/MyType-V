@@ -32,9 +32,9 @@
             txtSecond = new TextBox();
             txtResult = new TextBox();
             cmbOperation = new ComboBox();
-            label1 = new Label();
-            label2 = new Label();
-            label3 = new Label();
+            cmbFirstType = new ComboBox();
+            cmbSecondType = new ComboBox();
+            cmbResultType = new ComboBox();
             SuspendLayout();
             // 
             // txtFirst
@@ -71,42 +71,38 @@
             cmbOperation.Text = "+";
             cmbOperation.SelectedIndexChanged += cmbOperation_SelectedIndexChanged;
             // 
-            // label1
+            // cmbFirstType
             // 
-            label1.AutoSize = true;
-            label1.Location = new Point(232, 15);
-            label1.Name = "label1";
-            label1.Size = new Size(52, 21);
-            label1.TabIndex = 4;
-            label1.Text = "куб.м.";
-            label1.Click += label1_Click;
+            cmbFirstType.FormattingEnabled = true;
+            cmbFirstType.Location = new Point(232, 12);
+            cmbFirstType.Name = "cmbFirstType";
+            cmbFirstType.Size = new Size(67, 29);
+            cmbFirstType.TabIndex = 4;
             // 
-            // label2
+            // cmbSecondType
             // 
-            label2.AutoSize = true;
-            label2.Location = new Point(232, 50);
-            label2.Name = "label2";
-            label2.Size = new Size(52, 21);
-            label2.TabIndex = 5;
-            label2.Text = "куб.м.";
+            cmbSecondType.FormattingEnabled = true;
+            cmbSecondType.Location = new Point(232, 47);
+            cmbSecondType.Name = "cmbSecondType";
+            cmbSecondType.Size = new Size(67, 29);
+            cmbSecondType.TabIndex = 5;
             // 
-            // label3
+            // cmbResultType
             // 
-            label3.AutoSize = true;
-            label3.Location = new Point(232, 91);
-            label3.Name = "label3";
-            label3.Size = new Size(52, 21);
-            label3.TabIndex = 6;
-            label3.Text = "куб.м.";
+            cmbResultType.FormattingEnabled = true;
+            cmbResultType.Location = new Point(232, 88);
+            cmbResultType.Name = "cmbResultType";
+            cmbResultType.Size = new Size(67, 29);
+            cmbResultType.TabIndex = 6;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(9F, 21F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(293, 141);
-            Controls.Add(label3);
-            Controls.Add(label2);
-            Controls.Add(label1);
+            ClientSize = new Size(311, 141);
+            Controls.Add(cmbResultType);
+            Controls.Add(cmbSecondType);
+            Controls.Add(cmbFirstType);
             Controls.Add(cmbOperation);
             Controls.Add(txtResult);
             Controls.Add(txtSecond);
@@ -124,8 +120,8 @@
         private TextBox txtSecond;
         private TextBox txtResult;
         private ComboBox cmbOperation;
-        private Label label1;
-        private Label label2;
-        private Label label3;
+        private ComboBox cmbFirstType;
+        private ComboBox cmbSecondType;
+        private ComboBox cmbResultType;
     }
 }

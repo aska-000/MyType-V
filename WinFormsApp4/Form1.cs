@@ -5,7 +5,19 @@ namespace WinFormsApp4
         public Form1()
         {
             InitializeComponent();
-        }
+        
+            var measureItems = new string[]
+            {
+                "куб.м.",
+                "мл.",
+                "л.",
+                "барр.",
+            };
+
+            cmbFirstType.DataSource = new List<string>(measureItems);
+            cmbSecondType.DataSource = new List<string>(measureItems);
+            cmbResultType.DataSource = new List<string>(measureItems);
+    }
 
         private void Calculate()
         {
@@ -41,11 +53,6 @@ namespace WinFormsApp4
         }
 
         private void Form1_Load(object sender, EventArgs e)
-        {
-
-        }
-
-        private void label1_Click(object sender, EventArgs e)
         {
 
         }
