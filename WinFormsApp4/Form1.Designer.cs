@@ -35,6 +35,7 @@
             cmbFirstType = new ComboBox();
             cmbSecondType = new ComboBox();
             cmbResultType = new ComboBox();
+            txtResultBul = new TextBox();
             SuspendLayout();
             // 
             // txtFirst
@@ -63,7 +64,7 @@
             // cmbOperation
             // 
             cmbOperation.FormattingEnabled = true;
-            cmbOperation.Items.AddRange(new object[] { "+", "-" });
+            cmbOperation.Items.AddRange(new object[] { "+", "-", "*", ">", "<", "==", "!=" });
             cmbOperation.Location = new Point(12, 30);
             cmbOperation.Name = "cmbOperation";
             cmbOperation.Size = new Size(83, 29);
@@ -98,11 +99,19 @@
             cmbResultType.TabIndex = 6;
             cmbResultType.SelectedIndexChanged += cmbResultType_SelectedIndexChanged;
             // 
+            // txtResultBul
+            // 
+            txtResultBul.Location = new Point(12, 123);
+            txtResultBul.Name = "txtResultBul";
+            txtResultBul.Size = new Size(287, 29);
+            txtResultBul.TabIndex = 7;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(9F, 21F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(311, 141);
+            ClientSize = new Size(311, 161);
+            Controls.Add(txtResultBul);
             Controls.Add(cmbResultType);
             Controls.Add(cmbSecondType);
             Controls.Add(cmbFirstType);
@@ -126,5 +135,6 @@
         private ComboBox cmbFirstType;
         private ComboBox cmbSecondType;
         private ComboBox cmbResultType;
+        private TextBox txtResultBul;
     }
 }

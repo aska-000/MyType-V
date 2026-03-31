@@ -67,17 +67,42 @@ namespace WinFormsApp4
                     case "-":
                         resultVolume = firstVolume - secondVolume;
                         break;
+                    case "*":
+                        resultVolume = firstValue * secondVolume;
+                        break;
                     default:
                         resultVolume = new Volume(0, MeasureType.cbm);
                         break;
                 }
 
                 txtResult.Text = resultVolume.To(resultType).Verbose();
+
+                bool comparisonResult = false;
+
+                switch (cmbOperation.Text)
+                {
+                    case ">":
+                        comparisonResult = firstVolume > secondVolume;
+                        break;
+                    case "<":
+                        comparisonResult = firstVolume < secondVolume;
+                        break;
+                    case "==":
+                        comparisonResult = firstVolume == secondVolume;
+                        break;
+                    case "!=":
+                        comparisonResult = firstVolume != secondVolume;
+                        break;
+                }
+
+                txtResultBul.Text = comparisonResult.ToString();
             }
             catch (FormatException)
             {
 
             }
+
+
         }
 
         private void Form1_Load(object sender, EventArgs e)

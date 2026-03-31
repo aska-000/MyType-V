@@ -100,5 +100,15 @@ namespace TestProject1
             Assert.AreEqual("0,9 куб.м.", (cbm - l).Verbose());
             Assert.AreEqual("-900 л.", (l - cbm).Verbose());
         }
+
+        [Test]
+        public void EqualsTest()
+        {
+            
+            var volume1 = new Volume(1, MeasureType.l);
+            var volume2 = new Volume(1000, MeasureType.ml);
+
+            Assert.IsTrue(volume1.Equals(volume2));
+        }
     }
 }

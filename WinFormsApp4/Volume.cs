@@ -148,5 +148,35 @@ namespace WinFormsApp4
             return instance1 - instance2.To(instance1.type).value;
         }
 
+        public static bool operator >(Volume a, Volume b)
+        {
+            return a.To(MeasureType.cbm).value > b.To(MeasureType.cbm).value;
+        }
+
+        public static bool operator <(Volume a, Volume b)
+        {
+            return a.To(MeasureType.cbm).value < b.To(MeasureType.cbm).value;
+        }
+
+        public static bool operator ==(Volume a, Volume b)
+        {
+            return a.To(MeasureType.cbm).value == b.To(MeasureType.cbm).value;
+        }
+
+        public static bool operator !=(Volume a, Volume b)
+        {
+            return a.To(MeasureType.cbm).value != b.To(MeasureType.cbm).value;
+
+        }
+
+        public override bool Equals(object obj)
+        {
+            if (obj is Volume)
+            {
+                return this == obj as Volume;
+            }
+            return false;
+        }
+
     }
 }
